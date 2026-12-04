@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo AI Patient System – Cliniche Odontoiatriche | Cither Home Srl</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #00a896;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-top {
+      background: #e0f2fe;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .gdpr-pill {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* MAIN GRID */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    h1 {
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.18;
+      color: #0f172a;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: #334155;
+      margin-bottom: 20px;
+    }
+
+    /* AUTHORITY BOX (DENTALPRO) */
+    .authority-box {
+      background: linear-gradient(135deg, #0f4c81 0%, #1665a8 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.15);
+    }
+
+    .authority-box .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.85;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .authority-box p {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .authority-box strong {
+      color: #7ef9e5;
+    }
+
+    /* FEATURE LIST */
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .features li {
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .check {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 13px;
+    }
+
+    /* AGENDA BOX */
+    .agenda-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+
+    .agenda-box h3 {
+      font-size: 15px;
+      color: #065f46;
+      margin-bottom: 4px;
+    }
+
+    .agenda-box p {
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    /* RIGHT COLUMN STACK */
+    .demo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .widget-card {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .widget-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .widget-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .widget-title h4 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .widget-title span {
+      font-size: 12px;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-small {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-small:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* CHAT BODY */
+    .chat-body {
+      padding: 16px;
+      height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #efeae2;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.8px;
+      line-height: 1.5;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.patient {
+      background: #ffffff;
+      color: #1e293b;
+      align-self: flex-start;
+      border-bottom-left-radius: 3px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .msg.ai {
+      background: #d9fdd3;
+      color: #0f172a;
+      align-self: flex-end;
+      border-bottom-right-radius: 3px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .msg.system-note {
+      background: #fef9c3;
+      color: #854d0e;
+      align-self: center;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid #fde047;
+    }
+
+    .typing-indicator {
+      font-size: 12px;
+      color: #475569;
+      font-style: italic;
+      padding: 2px 6px;
+      align-self: flex-end;
+    }
+
+    /* READ-ONLY INPUT BAR */
+    .chat-input-bar {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .readonly-box {
+      flex: 1;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: #334155;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    .demo-tag {
+      background: #cbd5e1;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* VOICE AGENT */
+    .voice-body {
+      padding: 18px;
+    }
+
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-play-call {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-play-call:hover {
+      background: #008f80;
+    }
+
+    .btn-stop-call {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .wave-bar {
+      flex: 1;
+      min-width: 120px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .wave-progress {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .voice-script-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13.2px;
+      color: #334155;
+    }
+
+    .voice-line {
+      padding: 7px 10px;
+      border-radius: 7px;
+      border-left: 3px solid transparent;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .voice-line.active-line {
+      background: #e0f2fe;
+      border-left-color: var(--primary);
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    .manager-alert {
+      margin-top: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 12.8px;
+      color: #1e3a8a;
+      display: none;
+    }
+
+    /* HYGIENE REMINDER WIDGET */
+    .wa-recall-body {
+      padding: 16px;
+      background: #efeae2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quick-replies {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn-quick {
+      background: #ffffff;
+      color: #0f4c81;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-quick:hover {
+      background: #eff6ff;
+    }
+
+    /* CTA FOOTER */
+    .cta-box {
+      margin-top: 40px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .cta-info h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .cta-info p {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 560px;
+      margin-bottom: 12px;
+    }
+
+    .contact-meta {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .contact-meta strong {
+      color: #fff;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #062c15;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-call {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <span class="badge-top">AI Patient System • Odontoiatria</span>
+      <span class="gdpr-pill">Sviluppato da <strong>Cither Home Srl</strong> • Mistral AI UE • 100% GDPR Compliant</span>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="hero">
+      <!-- LEFT COLUMN -->
+      <div>
+        <h1>Più prime visite su implantologia ed estetica, zero chiamate perse.</h1>
+        <p class="subtitle">
+          Sistema AI chiavi in mano integrato su Sito, WhatsApp e Telefono per qualificare i pazienti 24/7 e riattivare l'archivio storico della clinica.
+        </p>
+
+        <div class="authority-box">
+          <span class="tag">Esperienza verticale nel settore dentale</span>
+          <p>
+            Dal team tecnologico che ha sviluppato <strong>l'app per DentalPro</strong> e architetture AI per gruppi come Luxottica, Generali e L'Oréal.
+          </p>
+        </div>
+
+        <ul class="features">
+          <li>
+            <span class="check">✓</span>
+            <div>
+              <strong>Assistente AI Sito &amp; WhatsApp 24/7:</strong> risponde istantaneamente su urgenze, carico immediato, sedazione cosciente, rateizzi e convenzioni fissando la visita in agenda.
+            </div>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <div>
+              <strong>Agente Vocale AI sulle chiamate perse:</strong> risponde al telefono con voce naturale quando la segreteria è occupata o lo studio è chiuso, inviando il riepilogo al Clinic Manager.
+            </div>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <div>
+              <strong>Riattivazione Pazienti Dormienti:</strong> campagne WhatsApp automatiche verso i pazienti in archivio che non fanno igiene o controlli da oltre 12 mesi.
+            </div>
+          </li>
+        </ul>
+
+        <div class="agenda-box">
+          <h3>📅 Integrazione diretta nei flussi di Agenda &amp; CRM</h3>
+          <p>
+            Organizziamo noi la sincronizzazione con l'agenda della clinica: la segreteria trova le prime visite già qualificate e inserite in calendario, senza ricopiare dati a mano né cambiare abitudini operative.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: 3 DEMOS -->
+      <div class="demo-stack">
+        <!-- 1. CHATBOT -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="widget-title">
+              <div class="ai-avatar">AI</div>
+              <div>
+                <h4>Sofia • Assistente Sito &amp; WhatsApp</h4>
+                <span>Simulazione automatica • Sincronizzazione Agenda</span>
+              </div>
+            </div>
+            <div class="header-btns">
+              <button type="button" class="btn-small" id="btnPauseChat">⏸ Pausa</button>
+              <button type="button" class="btn-small" id="btnRestartChat">↻ Rivedi</button>
+            </div>
+          </div>
+
+          <div class="chat-body" id="chatBody"></div>
+
+          <div class="chat-input-bar">
+            <div class="readonly-box" id="demoTypingBox">Inizializzazione chat...</div>
+            <span class="demo-tag">Solo Demo</span>
+          </div>
+        </div>
+
+        <!-- 2. VOICE AGENT -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="widget-title">
+              <div class="ai-avatar" style="background:#0284c7;">📞</div>
+              <div>
+                <h4>Agente Vocale AI • Chiamata Fuori Orario</h4>
+                <span>Sofia (Segretaria AI) &amp; Signora Maria Rossi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-body">
+            <div class="voice-controls">
+              <button type="button" class="btn-play-call" id="btnPlayCall">🔊 Ascolta chiamata</button>
+              <button type="button" class="btn-stop-call" id="btnStopCall">⏹ Stop</button>
+              <div class="wave-bar">
+                <div class="wave-progress" id="waveProgress"></div>
+              </div>
+            </div>
+
+            <div class="voice-script-list" id="voiceScriptList">
+              <div class="voice-line" id="vline-0">
+                <strong>Sofia (Segretaria AI):</strong> "Buonasera, Clinica Odontoiatrica. La segreteria ora è chiusa, sono Sofia, l'assistente virtuale. Come posso aiutarla?"
+              </div>
+              <div class="voice-line" id="vline-1">
+                <strong>Signora Maria Rossi:</strong> "Buonasera Sofia, sono Maria Rossi. Mi si è staccato un ponte e vorrei valutare un impianto fisso."
+              </div>
+              <div class="voice-line" id="vline-2">
+                <strong>Sofia (Segretaria AI):</strong> "Capisco bene Signora Rossi, è una situazione da valutare subito. Ho inoltrato la richiesta con priorità alta al Clinic Manager: la richiamiamo domani mattina alle 10 per fissare la visita."
+              </div>
+              <div class="voice-line" id="vline-3">
+                <strong>Signora Maria Rossi:</strong> "Perfetto, grazie mille per la disponibilità. A domani."
+              </div>
+              <div class="voice-line" id="vline-4">
+                <strong>Sofia (Segretaria AI):</strong> "Grazie a lei Signora Rossi, a domani e buona serata!"
+              </div>
+            </div>
+
+            <div class="manager-alert" id="managerAlert">
+              <strong>📲 Riepilogo inviato al Clinic Manager:</strong><br />
+              Paziente: <em>Signora Maria Rossi</em> • Richiesta: <em>Impianto fisso per ponte staccato</em> • Priorità: <em>Alta</em> • Richiamo concordato: <em>Domani ore 10:00</em>.
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. WHATSAPP RECALL -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="widget-title">
+              <div class="ai-avatar" style="background:#16a34a;">WA</div>
+              <div>
+                <h4>Remind Igiene 12 Mesi • WhatsApp</h4>
+                <span>Campagna automatica pazienti dormienti</span>
+              </div>
+            </div>
+            <button type="button" class="btn-small" id="btnResetRecall">↻ Reset</button>
+          </div>
+
+          <div class="wa-recall-body" id="recallBody">
+            <div class="msg ai">
+              Ciao Giulia! 👋 È passato 1 anno dalla tua ultima seduta di igiene orale professionale in clinica. Prevenire il tartaro mantiene sani denti e gengive: vuoi che ti riserviamo un controllo con igiene questa settimana?
+            </div>
+            <div class="quick-replies" id="recallButtons">
+              <button type="button" class="btn-quick" id="btnRecallPm">Sì grazie, preferisco il pomeriggio</button>
+              <button type="button" class="btn-quick" id="btnRecallAm">Volentieri, meglio al mattino</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA FOOTER -->
+    <div class="cta-box">
+      <div class="cta-info">
+        <h2>Contattaci per implementarlo!</h2>
+        <p>
+          Attivazione chiavi in mano (Sito + WhatsApp + Agente Vocale + Riattivazione Pazienti) configurata su listini, convenzioni e flussi agenda della tua clinica.
+        </p>
+        <div class="contact-meta">
+          <strong>Lorenzo Citro</strong> – Business Developer, Cither Home Srl • Tel/WhatsApp: <strong>+39 329 3540746</strong> • Web: <a href="https://citherhome.com" target="_blank" rel="noopener" style="color:#7ef9e5;">citherhome.com</a>
+        </div>
+      </div>
+
+      <div class="cta-actions">
+        <a class="btn-wa" href="https://wa.me/393293540746?text=Ciao%20Lorenzo%2C%20ho%20visto%20la%20demo%20di%20AI%20Patient%20System%20e%20vorrei%20implementarlo%20nella%20mia%20clinica." target="_blank" rel="noopener">
+          💬 Scrivimi su WhatsApp
+        </a>
+        <a class="btn-call" href="tel:+393293540746">
+          📞 Chiama ora: +39 329 3540746
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* =========================================================
+         1. CHATBOT STEP-BY-STEP CON BENVENUTO E LETTURA LENTA
+         ========================================================= */
+      var welcomeMsg = "Buonasera! 👋 Sono Sofia, l'assistente virtuale della Clinica Odontoiatrica. Posso aiutarla con informazioni su impianti, estetica dentale, convenzioni o prenotare una prima visita?";
+
+      var qaPairs = [
+        {
+          q: "Buonasera, fate impianti a carico immediato?",
+          a: "Certamente! Eseguiamo implantologia a carico immediato per riavere i denti fissi già nelle prime 24-48 ore, previa valutazione clinica e TAC 3D in sede."
+        },
+        {
+          q: "Ho molta paura del dentista, avete la sedazione?",
+          a: "Assolutamente sì. Collaboriamo con un medico anestesista per la sedazione cosciente: lei rimane rilassato e non avverte alcun fastidio o ansia durante la seduta."
+        },
+        {
+          q: "Si può pagare a rate? Siete convenzionati Unisalute?",
+          a: "Sì a entrambe le domande! Siamo convenzionati con Unisalute e i principali fondi sanitari, e offriamo piani di rateizzazione personalizzati a tasso agevolato."
+        },
+        {
+          q: "Quanto costa la prima visita e quando avete posto?",
+          a: "La prima visita specialistica con ortopanoramica digitale e piano di cura completo ha un costo di 60 €. Abbiamo disponibilità giovedì alle 17:30 con il Dott. Conti: gliela confermo?"
+        },
+        {
+          q: "Sì perfetto, prenotate pure per giovedì alle 17:30!",
+          a: "Appuntamento confermato per giovedì alle 17:30! Le abbiamo appena inviato il promemoria su WhatsApp con posizione e indicazioni."
+        }
+      ];
+
+      var chatBody = document.getElementById("chatBody");
+      var typingBox = document.getElementById("demoTypingBox");
+      var btnPause = document.getElementById("btnPauseChat");
+      var btnRestart = document.getElementById("btnRestartChat");
+
+      var pairIdx = 0;
+      var charIdx = 0;
+      var isPaused = false;
+      var chatTimer = null;
+
+      function addChatBubble(type, text) {
+        var div = document.createElement("div");
+        div.className = "msg " + type;
+        div.textContent = text;
+        chatBody.appendChild(div);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      function showAiThinking() {
+        removeAiThinking();
+        var t = document.createElement("div");
+        t.className = "typing-indicator";
+        t.id = "aiThinking";
+        t.textContent = "Sofia sta scrivendo...";
+        chatBody.appendChild(t);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      function removeAiThinking() {
+        var el = document.getElementById("aiThinking");
+        if (el) el.remove();
+      }
+
+      function runChatStep() {
+        if (isPaused) {
+          chatTimer = setTimeout(runChatStep, 400);
+          return;
+        }
+
+        if (pairIdx >= qaPairs.length) {
+          typingBox.textContent = "Simulazione completata.";
+          addChatBubble("system-note", "✓ Visita sincronizzata automaticamente nell'agenda della clinica");
+          return;
+        }
+
+        var currentQ = qaPairs[pairIdx].q;
+        var currentA = qaPairs[pairIdx].a;
+
+        if (charIdx < currentQ.length) {
+          charIdx++;
+          typingBox.textContent = currentQ.substring(0, charIdx);
+          chatTimer = setTimeout(runChatStep, 58);
+        } else {
+          chatTimer = setTimeout(function () {
+            if (isPaused) { runChatStep(); return; }
+            typingBox.textContent = "In attesa di risposta...";
+            addChatBubble("patient", currentQ);
+            showAiThinking();
+
+            chatTimer = setTimeout(function () {
+              if (isPaused) { runChatStep(); return; }
+              removeAiThinking();
+              addChatBubble("ai", currentA);
+              pairIdx++;
+              charIdx = 0;
+              typingBox.textContent = "Lettura risposta in corso...";
+              chatTimer = setTimeout(runChatStep, 6000);
+            }, 2400);
+          }, 750);
+        }
+      }
+
+      function startChatbot() {
+        clearTimeout(chatTimer);
+        chatBody.innerHTML = "";
+        pairIdx = 0;
+        charIdx = 0;
+        isPaused = false;
+        btnPause.textContent = "⏸ Pausa";
+        typingBox.textContent = "Sofia sta dando il benvenuto...";
+
+        setTimeout(function () {
+          addChatBubble("ai", welcomeMsg);
+          typingBox.textContent = "Lettura benvenuto...";
+          chatTimer = setTimeout(runChatStep, 3500);
+        }, 500);
+      }
+
+      btnPause.addEventListener("click", function () {
+        isPaused = !isPaused;
+        btnPause.textContent = isPaused ? "▶ Riprendi" : "⏸ Pausa";
+      });
+
+      btnRestart.addEventListener("click", startChatbot);
+      startChatbot();
+
+      /* =========================================================
+         2. AGENTE VOCALE FLUIDO (SOFIA & MARIA ROSSI - 2 VOCI DONNA)
+         ========================================================= */
+      var btnPlayCall = document.getElementById("btnPlayCall");
+      var btnStopCall = document.getElementById("btnStopCall");
+      var waveProgress = document.getElementById("waveProgress");
+      var managerAlert = document.getElementById("managerAlert");
+
+      // Frasi spezzate in brevi segmenti per evitare troncamenti e dare cadenza naturale
+      var voiceTurns = [
+        {
+          lineId: "vline-0",
+          progress: "20%",
+          speaker: "sofia",
+          chunks: [
+            "Buonasera, Clinica Odontoiatrica.",
+            "La segreteria ora è chiusa, sono Sofia, l'assistente virtuale.",
+            "Come posso aiutarla?"
+          ]
+        },
+        {
+          lineId: "vline-1",
+          progress: "42%",
+          speaker: "maria",
+          chunks: [
+            "Buonasera Sofia, sono Maria Rossi.",
+            "Mi si è staccato un ponte, e vorrei valutare un impianto fisso."
+          ]
+        },
+        {
+          lineId: "vline-2",
+          progress: "72%",
+          speaker: "sofia",
+          chunks: [
+            "Capisco bene Signora Rossi, è una situazione da valutare subito.",
+            "Ho inoltrato la richiesta con priorità alta al Clinic Manager.",
+            "La richiamiamo domani mattina alle 10 per fissare la visita."
+          ]
+        },
+        {
+          lineId: "vline-3",
+          progress: "88%",
+          speaker: "maria",
+          chunks: [
+            "Perfetto, grazie mille per la disponibilità.",
+            "A domani."
+          ]
+        },
+        {
+          lineId: "vline-4",
+          progress: "100%",
+          speaker: "sofia",
+          chunks: [
+            "Grazie a lei Signora Rossi, a domani e buona serata!"
+          ]
+        }
+      ];
+
+      var isCallRunning = false;
+      var callSafetyTimer = null;
+      window._activeUtterance = null;
+
+      function highlightLine(id) {
+        for (var i = 0; i < 5; i++) {
+          var el = document.getElementById("vline-" + i);
+          if (el) el.classList.remove("active-line");
+        }
+        if (id) {
+          var target = document.getElementById(id);
+          if (target) target.classList.add("active-line");
+        }
+      }
+
+      function getItalianFemaleVoices() {
+        if (!("speechSynthesis" in window)) return { sofiaVoice: null, mariaVoice: null };
+        var all = window.speechSynthesis.getVoices();
+        var itVoices = all.filter(function (v) {
+          return v.lang && v.lang.toLowerCase().indexOf("it") !== -1;
+        });
+
+        var femaleCandidates = itVoices.filter(function (v) {
+          var n = v.name.toLowerCase();
+          return (
+            n.indexOf("female") !== -1 ||
+            n.indexOf("elsa") !== -1 ||
+            n.indexOf("alice") !== -1 ||
+            n.indexOf("federica") !== -1 ||
+            n.indexOf("paola") !== -1 ||
+            n.indexOf("bianca") !== -1 ||
+            n.indexOf("silvia") !== -1 ||
+            n.indexOf("google") !== -1
+          );
+        });
+
+        var pool = femaleCandidates.length > 0 ? femaleCandidates : itVoices;
+        var sofiaVoice = pool[0] || null;
+        var mariaVoice = pool.length > 1 ? pool[1] : sofiaVoice;
+        return { sofiaVoice: sofiaVoice, mariaVoice: mariaVoice };
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = function () {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      function stopVoiceCall() {
+        isCallRunning = false;
+        clearTimeout(callSafetyTimer);
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        window._activeUtterance = null;
+        btnPlayCall.textContent = "🔊 Ascolta chiamata";
+      }
+
+      function playChunk(turnIndex, chunkIndex) {
+        if (!isCallRunning) return;
+
+        if (turnIndex >= voiceTurns.length) {
+          isCallRunning = false;
+          highlightLine(null);
+          managerAlert.style.display = "block";
+          btnPlayCall.textContent = "↻ Riascolta chiamata";
+          return;
+        }
+
+        var turn = voiceTurns[turnIndex];
+        highlightLine(turn.lineId);
+        waveProgress.style.width = turn.progress;
+
+        if (chunkIndex >= turn.chunks.length) {
+          callSafetyTimer = setTimeout(function () {
+            playChunk(turnIndex + 1, 0);
+          }, 480);
+          return;
+        }
+
+        var textToSpeak = turn.chunks[chunkIndex];
+
+        if (!("speechSynthesis" in window)) {
+          callSafetyTimer = setTimeout(function () {
+            playChunk(turnIndex, chunkIndex + 1);
+          }, 2200);
+          return;
+        }
+
+        var voices = getItalianFemaleVoices();
+        var utter = new SpeechSynthesisUtterance(textToSpeak);
+        window._activeUtterance = utter;
+        utter.lang = "it-IT";
+
+        if (turn.speaker === "sofia") {
+          if (voices.sofiaVoice) utter.voice = voices.sofiaVoice;
+          utter.pitch = 1.18; // Timbro femminile chiaro e squillante
+          utter.rate = 0.96;
+        } else {
+          if (voices.mariaVoice) utter.voice = voices.mariaVoice;
+          utter.pitch = 0.90; // Timbro femminile più caldo e maturo (diverso da Sofia)
+          utter.rate = 0.93;
+        }
+
+        var advanced = false;
+        function goNext() {
+          if (advanced || !isCallRunning) return;
+          advanced = true;
+          clearTimeout(callSafetyTimer);
+          // Pausa breve di 280ms per lasciare completare l'ultima sillaba senza troncamenti
+          setTimeout(function () {
+            playChunk(turnIndex, chunkIndex + 1);
+          }, 280);
+        }
+
+        utter.onend = goNext;
+        utter.onerror = goNext;
+
+        var fallbackMs = Math.max(2400, textToSpeak.length * 85);
+        callSafetyTimer = setTimeout(goNext, fallbackMs);
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      btnPlayCall.addEventListener("click", function () {
+        stopVoiceCall();
+        managerAlert.style.display = "none";
+        waveProgress.style.width = "0%";
+        isCallRunning = true;
+        btnPlayCall.textContent = "🔊 Chiamata in corso...";
+        playChunk(0, 0);
+      });
+
+      btnStopCall.addEventListener("click", function () {
+        stopVoiceCall();
+        highlightLine(null);
+      });
+
+      /* =========================================================
+         3. REMIND IGIENE 12 MESI SU WHATSAPP
+         ========================================================= */
+      var recallBody = document.getElementById("recallBody");
+      var btnResetRecall = document.getElementById("btnResetRecall");
+
+      function bindRecallButtons() {
+        var btnPm = document.getElementById("btnRecallPm");
+        var btnAm = document.getElementById("btnRecallAm");
+        if (btnPm) {
+          btnPm.addEventListener("click", function () {
+            triggerRecallReply("Sì grazie, preferisco il pomeriggio", "venerdì alle 17:00");
+          });
+        }
+        if (btnAm) {
+          btnAm.addEventListener("click", function () {
+            triggerRecallReply("Volentieri, meglio al mattino", "sabato alle 10:30");
+          });
+        }
+      }
+
+      function triggerRecallReply(patientChoice, slotText) {
+        var btns = document.getElementById("recallButtons");
+        if (btns) btns.remove();
+
+        var pMsg = document.createElement("div");
+        pMsg.className = "msg patient";
+        pMsg.textContent = patientChoice;
+        recallBody.appendChild(pMsg);
+
+        setTimeout(function () {
+          var aiMsg = document.createElement("div");
+          aiMsg.className = "msg ai";
+          aiMsg.textContent = "Perfetto Giulia! Ti abbiamo riservato la seduta di igiene con l'igienista per " + slotText + ". A presto in clinica! 🦷✨";
+          recallBody.appendChild(aiMsg);
+
+          var sysMsg = document.createElement("div");
+          sysMsg.className = "msg system-note";
+          sysMsg.textContent = "✓ Appuntamento igiene inserito in agenda (" + slotText + ")";
+          recallBody.appendChild(sysMsg);
+        }, 700);
+      }
+
+      btnResetRecall.addEventListener("click", function () {
+        recallBody.innerHTML =
+          '<div class="msg ai">Ciao Giulia! 👋 È passato 1 anno dalla tua ultima seduta di igiene orale professionale in clinica. Prevenire il tartaro mantiene sani denti e gengive: vuoi che ti riserviamo un controllo con igiene questa settimana?</div>' +
+          '<div class="quick-replies" id="recallButtons">' +
+          '<button type="button" class="btn-quick" id="btnRecallPm">Sì grazie, preferisco il pomeriggio</button>' +
+          '<button type="button" class="btn-quick" id="btnRecallAm">Volentieri, meglio al mattino</button>' +
+          '</div>';
+        bindRecallButtons();
+      });
+
+      bindRecallButtons();
+    })();
+  </script>
+</body>
+</html>
